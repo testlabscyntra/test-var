@@ -1,0 +1,6 @@
+VAR_ONE=Artifact/Build Number
+VAR_TWO=Branch Name
+VAR_THREE=Environment Name
+VAR_FOUR=Justification
+VAR_FIVE=Repo/App Name
+VAR_SIX=Review/Approval

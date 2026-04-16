@@ -1,0 +1,35 @@
+name: Write Variables to File
+
+on:
+  workflow_dispatch:  # manual trigger via the Actions tab
+
+permissions:
+  contents: write    # needed to push the commit
+
+jobs:
+  write-and-commit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Write variable names to file
+        run: |
+          cat <<EOF > variables.txt
+          VAR_ONE=${{ vars.ARTIFACT_BUILD_NUMBER }}
+          VAR_TWO=${{ vars.BRANCH_NAME }}
+          VAR_THREE=${{ vars.ENVIRONMENT_NAME }}
+          VAR_FOUR=${{ vars.JUSTIFICATION }}
+          VAR_FIVE=${{ vars.REPO_APP_NAME }}
+          VAR_SIX=${{ vars.REVIEW_APPROVAL }}
+          EOF
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add variables.txt
+          git diff --cached --quiet && echo "No changes to commit" && exit 0
+          git commit -m "Add variable names to variables.txt"
+          git push
